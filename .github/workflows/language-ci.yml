@@ -1,0 +1,95 @@
+name: SpirtVoice Language CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - "engine/**"
+      - "ai-service/**"
+      - "services/**"
+      - "platform/**"
+      - ".github/workflows/language-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cpp-and-c:
+    name: C and C++ audio modules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S native/audio -B build/audio
+      - name: Build C/C++ library
+        run: cmake --build build/audio --parallel
+
+  rust:
+    name: Rust DSP tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --manifest-path engine/rust/Cargo.toml
+
+  python:
+    name: Python AI service checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ./ai-service
+      - run: python -c "from spirtvoice_ai.tasks import describe_backend; print(describe_backend())"
+
+  go:
+    name: Go audio utility tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go test ./...
+        working-directory: services/audio-go
+
+  java:
+    name: Java utility compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: mkdir -p build/java && javac -d build/java platform/java/src/main/java/dev/spirtvoice/audio/AudioLevels.java
+
+  dotnet:
+    name: Windows audio module compile
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet build platform/windows/SpirtVoice.Audio/SpirtVoice.Audio.csproj --configuration Release
+
+  swift:
+    name: macOS audio model compile
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Swift source
+        run: swiftc -emit-module -module-name SpirtVoiceAudio platform/macos/SpirtVoiceAudio/AudioDeviceInfo.swift -o build/SpirtVoiceAudio.swiftmodule
+
+  kotlin:
+    name: Kotlin source compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fwilhe2/setup-kotlin@main
+        with:
+          version: "2.0.21"
+      - run: kotlinc platform/android/SpirtVoiceCompanion/src/main/kotlin/dev/spirtvoice/audio/AudioMath.kt -d build/kotlin-audio.jar
