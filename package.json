@@ -61,5 +61,8 @@
   "author": {
     "name": "SpirtVoice Team",
     "email": "noreply@github.com"
+  },
+  "dependencies": {
+    "@soundtouchjs/audio-worklet": "^2.1.1"
   }
 }
