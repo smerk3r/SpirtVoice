@@ -100,7 +100,7 @@ export class SpirtVoiceEngine {
     const t = this.context.currentTime;
     this.nodes.low.gain.setTargetAtTime(low, t, 0.025);
     this.nodes.high.gain.setTargetAtTime(high, t, 0.025);
-    this.nodes.shaper.curve = makeDistortion(Math.max(0, Math.min(1, drive)));
+    this.nodes.shaper.curve = drive <= 0 ? null : makeDistortion(Math.max(0, Math.min(1, drive)));
     this.nodes.delay.delayTime.setTargetAtTime(0.24, t, 0.025);
     this.nodes.feedback.gain.setTargetAtTime(Math.min(0.72, echo * 0.72), t, 0.025);
     this.nodes.delayMix.gain.setTargetAtTime(echo, t, 0.025);
