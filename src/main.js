@@ -158,7 +158,7 @@ function switchTab(tab) {
 function applyPreset(id) {
   const preset = VOICE_PRESETS[id] || VOICE_PRESETS.natural;
   state.activePreset = id;
-  $("#pitchControl").value = preset.pitch ?? 0;\n  $("#lowControl").value = preset.low;
+  $("#pitchControl").value = preset.pitch ?? 0;\n  $("#pitchControl").value = preset.pitch ?? 0;\n  $("#lowControl").value = preset.low;
   $("#highControl").value = preset.high;
   $("#driveControl").value = preset.drive * 100;
   $("#echoControl").value = preset.echo * 100;
@@ -178,7 +178,7 @@ function applyControls() {
     reverb: Number($("#reverbControl").value) / 100
   };
   Object.entries(params).forEach(([key, value]) => {
-    $("#" + key + "Value").textContent = key === "low" || key === "high" ? value + " dB" : Math.round(value * 100) + "%";
+    $("#" + key + "Value").textContent = key === "pitch" ? value + " st" : key === "low" || key === "high" ? value + " dB" : Math.round(value * 100) + "%";
   });
   engine.setParameters(params);
 }
