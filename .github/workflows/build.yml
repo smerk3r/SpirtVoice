@@ -15,6 +15,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "index.html"
+      - "vite.config.js"
       - ".github/workflows/**"
 
 permissions:
