@@ -28,6 +28,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Download and verify DeepFilterNet3 model
+        shell: pwsh
+        run: ./scripts/fetch-models.ps1
+
       - name: Install dependencies
         run: npm install
 
