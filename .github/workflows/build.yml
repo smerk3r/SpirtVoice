@@ -32,9 +32,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      # GitHub-hosted runners already include Node.js and npm.
+      # Do not enable setup-node's npm cache: this repo does not keep a lockfile.
       - run: npm install
       - run: npm run dist
       - uses: actions/upload-artifact@v4
