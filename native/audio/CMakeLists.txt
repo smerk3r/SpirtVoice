@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(spirtvoice_audio LANGUAGES CXX)
+add_library(spirtvoice_audio STATIC src/dsp.cpp)
+target_include_directories(spirtvoice_audio PUBLIC include)
+target_compile_features(spirtvoice_audio PUBLIC cxx_std_20)
+set_target_properties(spirtvoice_audio PROPERTIES POSITION_INDEPENDENT_CODE ON)
