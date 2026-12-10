@@ -1,4 +1,5 @@
-name: Build SpirtVoice
+name: Build SpirtVoice for Windows
+
 on:
   workflow_dispatch:
   push:
@@ -6,38 +7,51 @@ on:
     paths:
       - "src/**"
       - "electron/**"
-      - "native/**"
-      - "engine/**"
-      - "ai-service/**"
-      - "services/**"
-      - "platform/**"
+      - "assets/**"
+      - "models/**"
+      - "sounds/**"
+      - "presets/**"
+      - "locales/**"
       - "package.json"
       - "package-lock.json"
       - "index.html"
       - ".github/workflows/**"
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    name: Package for ${{ matrix.name }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            name: Windows
-          - os: ubuntu-latest
-            name: Linux
-          - os: macos-latest
-            name: macOS
-    runs-on: ${{ matrix.os }}
+  build-windows:
+    name: SpirtVoice Windows x64
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      # GitHub-hosted runners already include Node.js and npm.
-      # Do not enable setup-node's npm cache: this repo does not keep a lockfile.
-      - run: npm install
-      - run: npm run dist
-      - uses: actions/upload-artifact@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows installer
+        run: npm run dist
+
+      - name: Verify installer exists
+        shell: pwsh
+        run: |
+          $installer = "release/SpirtVoice-Setup.exe"
+          if (!(Test-Path $installer)) {
+            Write-Error "Installer not found: $installer"
+            exit 1
+          }
+          $size = (Get-Item $installer).Length
+          Write-Host "Installer size: $([math]::Round($size / 1GB, 2)) GB"
+          if ($size -lt 100MB) {
+            Write-Warning "Installer is smaller than 100 MB. Real model and asset packs have not yet been bundled."
+          }
+
+      - name: Upload single Windows installer
+        uses: actions/upload-artifact@v4
         with:
-          name: SpirtVoice-${{ matrix.name }}
-          path: release/*
+          name: SpirtVoice-Windows-Setup
+          path: release/SpirtVoice-Setup.exe
           if-no-files-found: error
+          retention-days: 30
