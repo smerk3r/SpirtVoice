@@ -71,7 +71,7 @@ function render() {
 
             <div class="section-title effects-title"><div><span class="section-kicker">02 / FINE TUNING</span><h2>Customize your sound</h2></div><button class="reset-btn" id="resetEffects">↺ Reset</button></div>
             <div class="effects-panel">
-              <div class="effect-row"><div><b>Low frequencies</b><small>Make the voice deeper or lighter</small></div><input id="lowControl" type="range" min="-12" max="12" value="0"><output id="lowValue">0 dB</output></div>
+              <div class="effect-row"><div><b>Voice pitch</b><small>Измени высоту голоса в реальном времени</small></div><input id="pitchControl" type="range" min="-12" max="12" value="0"><output id="pitchValue">0 st</output></div>\n              <div class="effect-row"><div><b>Low frequencies</b><small>Make the voice deeper or lighter</small></div><input id="lowControl" type="range" min="-12" max="12" value="0"><output id="lowValue">0 dB</output></div>
               <div class="effect-row"><div><b>High frequencies</b><small>Adjust clarity and brightness</small></div><input id="highControl" type="range" min="-12" max="12" value="0"><output id="highValue">0 dB</output></div>
               <div class="effect-row"><div><b>Robot / distortion</b><small>Add a digital edge</small></div><input id="driveControl" type="range" min="0" max="100" value="0"><output id="driveValue">0%</output></div>
               <div class="effect-row"><div><b>Echo</b><small>Repeat the sound</small></div><input id="echoControl" type="range" min="0" max="100" value="0"><output id="echoValue">0%</output></div>
@@ -134,7 +134,7 @@ function bindEvents() {
     state.outputId = event.target.value;
     localStorage.setItem("spirtvoice.output", state.outputId);
   });
-  ["low", "high", "drive", "echo", "reverb"].forEach((key) => $("#" + key + "Control").addEventListener("input", applyControls));
+  ["pitch", "low", "high", "drive", "echo", "reverb"].forEach((key) => $("#" + key + "Control").addEventListener("input", applyControls));
   $("#resetEffects").addEventListener("click", () => applyPreset(state.activePreset));
 }
 
@@ -158,7 +158,7 @@ function switchTab(tab) {
 function applyPreset(id) {
   const preset = VOICE_PRESETS[id] || VOICE_PRESETS.natural;
   state.activePreset = id;
-  $("#lowControl").value = preset.low;
+  $("#pitchControl").value = preset.pitch ?? 0;\n  $("#lowControl").value = preset.low;
   $("#highControl").value = preset.high;
   $("#driveControl").value = preset.drive * 100;
   $("#echoControl").value = preset.echo * 100;
