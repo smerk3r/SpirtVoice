@@ -1,0 +1,9 @@
+[package]
+name = "spirtvoice-dsp"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform DSP primitives for SpirtVoice"
+license = "MIT"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
