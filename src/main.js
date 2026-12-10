@@ -191,8 +191,8 @@ function showStudio() {
     <header class="topbar"><div><span class="eyebrow">SPIRТVOICE AUDIO ENGINE</span><h1>Voice Studio</h1></div><div class="top-actions"><span class="status-dot" id="engineDot" style="background:#777"></span><span id="engineStatus">Движок остановлен</span></div></header>
     <section class="intro"><div class="intro-icon">♫</div><div><h2>Обработка голоса в реальном времени</h2><p>Запусти микрофон, выбери пресет и настрой эффекты. Обработка выполняется локально в приложении.</p></div></section>
     <section class="studio-grid">
-      <article class="device-card studio-card"><div class="device-heading"><div class="device-icon purple">\${icons.mic}</div><div><h3>Голосовые пресеты</h3><p>Эквалайзер, перегрузка, эхо и реверберация</p></div></div>
-        <label for="presetSelect">Пресет</label><select id="presetSelect">\${Object.entries(VOICE_PRESETS).map(([id,p]) => `<option value="\${id}">\${p.label}</option>`).join("")}</select>
+      <article class="device-card studio-card"><div class="device-heading"><div class="device-icon purple">${icons.mic}</div><div><h3>Голосовые пресеты</h3><p>Эквалайзер, перегрузка, эхо и реверберация</p></div></div>
+        <label for="presetSelect">Пресет</label><select id="presetSelect">${Object.entries(VOICE_PRESETS).map(([id,p]) => `<option value="${id}">${p.label}</option>`).join("")}</select>
         <div class="studio-control"><label for="lowControl">Низкие частоты</label><input id="lowControl" type="range" min="-12" max="12" value="0"><output id="lowValue">0 dB</output></div>
         <div class="studio-control"><label for="highControl">Высокие частоты</label><input id="highControl" type="range" min="-12" max="12" value="0"><output id="highValue">0 dB</output></div>
         <div class="studio-control"><label for="driveControl">Робот / перегрузка</label><input id="driveControl" type="range" min="0" max="100" value="0"><output id="driveValue">0%</output></div>
@@ -201,8 +201,8 @@ function showStudio() {
         <button class="primary-btn" id="engineToggle">▶ Запустить обработку</button>
         <p class="device-hint">Это первая версия DSP-движка с эффектами. AI-клонирование и виртуальный микрофон пока не реализованы.</p>
       </article>
-      <article class="device-card studio-card"><div class="device-heading"><div class="device-icon blue">\${icons.volume}</div><div><h3>Soundboard</h3><p>Встроенные тестовые звуки</p></div></div>
-        <div class="sound-grid">\${SOUND_BUTTONS.map(sound => `<button class="sound-button" data-sound="\${sound.id}">♫ \${sound.label}</button>`).join("")}</div>
+      <article class="device-card studio-card"><div class="device-heading"><div class="device-icon blue">${icons.volume}</div><div><h3>Soundboard</h3><p>Встроенные тестовые звуки</p></div></div>
+        <div class="sound-grid">${SOUND_BUTTONS.map(sound => `<button class="sound-button" data-sound="${sound.id}">♫ ${sound.label}</button>`).join("")}</div>
         <div class="output-note">Звуки генерируются аудиодвижком. Собственные WAV/MP3-файлы и горячие клавиши добавим отдельным этапом.</div>
         <button class="secondary-btn" id="backDevices">← Настройки устройств</button>
       </article>
