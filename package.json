@@ -8,7 +8,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "desktop": "electron .",
-    "dist": "npm run build && electron-builder"
+    "dist": "npm run build && electron-builder --publish never"
   },
   "devDependencies": {
     "electron": "^34.0.0",
@@ -18,9 +18,18 @@
   "build": {
     "appId": "dev.spirtvoice.desktop",
     "productName": "SpirtVoice",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
-    "win": { "target": "nsis", "artifactName": "SpirtVoice-Setup.exe" },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "SpirtVoice-Setup.exe"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -28,7 +37,24 @@
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": false
     },
-    "linux": { "target": ["AppImage", "deb"], "category": "AudioVideo" },
-    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.music" }
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "maintainer": "SpirtVoice Team <noreply@github.com>"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.music"
+    }
+  },
+  "author": {
+    "name": "SpirtVoice Team",
+    "email": "noreply@github.com"
   }
 }
