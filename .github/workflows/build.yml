@@ -6,12 +6,19 @@ on:
     paths:
       - "src/**"
       - "electron/**"
+      - "native/**"
+      - "engine/**"
+      - "ai-service/**"
+      - "services/**"
+      - "platform/**"
       - "package.json"
+      - "package-lock.json"
       - "index.html"
-      - ".github/workflows/build.yml"
+      - ".github/workflows/**"
 
 jobs:
   build:
+    name: Package for ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
