@@ -220,7 +220,6 @@ function showStudio() {
       document.querySelector("#" + key + "Value").textContent = key === "low" || key === "high" ? value + " dB" : Math.round(value * 100) + "%";
     }
     voiceEngine.setParameters(params);
-    document.querySelector("#presetSelect").value = "natural";
   };
   document.querySelector("#presetSelect").addEventListener("change", event => {
     const p = VOICE_PRESETS[event.target.value];
