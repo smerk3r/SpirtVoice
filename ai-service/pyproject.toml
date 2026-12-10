@@ -1,0 +1,9 @@
+[project]
+name = "spirtvoice-ai"
+version = "0.1.0"
+description = "Local AI audio task service for SpirtVoice"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
