@@ -32,3 +32,47 @@ Custom voice uploads are intended only for voices the uploader owns or has expli
 ## License
 
 See LICENSE.
+
+
+## Multi-language architecture
+
+The repository now includes source modules in several languages, each with a specific role:
+
+| Language | Intended role |
+|---|---|
+| JavaScript | Electron desktop shell, UI state, app integration |
+| HTML/CSS | Application interface and styling |
+| C++ | Low-level native audio DSP primitives |
+| Rust | Safe cross-platform DSP library primitives |
+| C# | Windows audio endpoint discovery through NAudio |
+| Python | AI/audio task validation and future local inference integration |
+
+### Native module status
+
+- C++ and Rust currently contain working gain and soft-clipping primitives.
+- The C# Windows project enumerates active capture and playback endpoints.
+- The Python package validates supported audio files and requires explicit permission before accepting a voice task.
+- These modules are source foundations and are **not yet connected to the Electron audio pipeline**. The AI inference runtime and system-wide virtual microphone driver are not implemented yet.
+
+### Run module checks
+
+Rust DSP tests:
+
+```bash
+cd engine/rust
+cargo test
+```
+
+C++ DSP library:
+
+```bash
+cmake -S native/audio -B native/audio/build
+cmake --build native/audio/build
+```
+
+Python package check:
+
+```bash
+cd ai-service
+python -c "from spirtvoice_ai.tasks import describe_backend; print(describe_backend())"
+```
