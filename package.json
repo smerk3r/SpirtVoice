@@ -24,10 +24,22 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "assets/**/*",
+      "models/**/*",
+      "sounds/**/*",
+      "presets/**/*",
+      "locales/**/*",
       "package.json"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "artifactName": "SpirtVoice-Setup.exe"
     },
     "nsis": {
@@ -35,23 +47,16 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "deleteAppDataOnUninstall": false
-    },
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "en_US",
+        "ru_RU"
       ],
-      "category": "AudioVideo",
-      "maintainer": "SpirtVoice Team <noreply@github.com>"
+      "language": "1033",
+      "perMachine": false
     },
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "category": "public.app-category.music"
-    }
+    "compression": "maximum",
+    "removePackageScripts": true
   },
   "author": {
     "name": "SpirtVoice Team",
