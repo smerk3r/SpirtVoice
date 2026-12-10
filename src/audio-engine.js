@@ -23,6 +23,7 @@ export class SpirtVoiceEngine {
     this.stream = null;
     this.nodes = null;
     this.output = null;
+    this.outputElement = null;
   }
 
   async start(deviceId, outputDeviceId = "") {
@@ -61,7 +62,15 @@ export class SpirtVoiceEngine {
     shaper.connect(convolver);
     convolver.connect(reverbMix).connect(master);
     master.connect(analyser);
-    analyser.connect(this.context.destination);
+    this.outputStream = this.context.createMediaStreamDestination();
+    analyser.connect(this.outputStream);
+    this.outputElement = new Audio();
+    this.outputElement.srcObject = this.outputStream.stream;
+    this.outputElement.autoplay = true;
+    if (outputDeviceId && typeof this.outputElement.setSinkId === "function") {
+      await this.outputElement.setSinkId(outputDeviceId);
+    }
+    await this.outputElement.play();
 
     this.nodes = { low, high, shaper, delay, feedback, delayMix, dry, reverbMix, master, analyser };
     this.output = outputDeviceId;
@@ -115,6 +124,8 @@ export class SpirtVoiceEngine {
   stop() {
     if (this.stream) this.stream.getTracks().forEach(track => track.stop());
     this.stream = null;
+    if (this.outputElement) { this.outputElement.pause(); this.outputElement.srcObject = null; }
+    this.outputElement = null;
     if (this.context) this.context.close();
     this.context = null;
     this.nodes = null;
