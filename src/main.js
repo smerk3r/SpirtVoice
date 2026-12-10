@@ -90,7 +90,8 @@ function render() {
             <div class="device-panel">
               <div class="device-panel-head"><b>Audio devices</b><span>⚙</span></div>
               <label for="micSelect">MICROPHONE INPUT</label><select id="micSelect"><option>Loading devices…</option></select>
-              <label for="outputSelect">OUTPUT DEVICE</label><select id="outputSelect"><option>Loading devices…</option></select>
+              <label for="outputSelect">VIRTUAL MIC OUTPUT</label><select id="outputSelect"><option>Loading devices…</option></select>
+              <div class="virtual-mic-note"><span class="virtual-mic-icon">⌁</span><div><b>SpirtVoice Virtual Mic</b><small id="virtualMicHint">Вывод обработанного голоса в выбранное устройство. Для виртуального микрофона нужен аудиодрайвер.</small></div></div>
               <div class="input-meter"><div class="meter-head"><span>INPUT LEVEL</span><b id="levelText">IDLE</b></div><div class="meter-track"><i id="levelBar"></i></div></div>
             </div>
           </aside>
@@ -198,10 +199,18 @@ async function loadDevices() {
     state.devices = await navigator.mediaDevices.enumerateDevices();
     const inputs = state.devices.filter((device) => device.kind === "audioinput");
     const outputs = state.devices.filter((device) => device.kind === "audiooutput");
+    const cableInput = outputs.find((device) => /cable input|vb-audio/i.test(device.label));
+    if (cableInput && (!state.outputId || !outputs.some((device) => device.deviceId === state.outputId))) state.outputId = cableInput.deviceId;
     if (!state.micId && inputs.length) state.micId = inputs[0].deviceId;
     if (!state.outputId && outputs.length) state.outputId = outputs[0].deviceId;
     fillDeviceSelect($("#micSelect"), inputs, state.micId, "Select microphone");
-    fillDeviceSelect($("#outputSelect"), outputs, state.outputId, "Select output");
+    fillDeviceSelect($("#outputSelect"), outputs, state.outputId, "Select virtual mic destination");
+    const hint = $("#virtualMicHint");
+    if (hint) {
+      hint.textContent = cableInput
+        ? "VB-CABLE найден. SpirtVoice отправит обработанный голос в CABLE Input; в Discord/игре выбери CABLE Output как микрофон."
+        : "Виртуальный драйвер не найден. После установки аудиокабеля выбери его вход здесь; приложение-получатель увидит соответствующий выход как микрофон.";
+    }
   } catch (error) {
     setFooter("Could not load audio devices: " + error.message);
   }
